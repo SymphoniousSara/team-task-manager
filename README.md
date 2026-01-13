@@ -89,9 +89,9 @@ cd frontend && npm start &
 ## Project Status
 
 - [x] Phase 1: User Service (Authentication, Users, Teams)
-- [ ] Phase 2: Task Service (Projects, Tasks, Comments) - In Progress
-- [ ] Phase 3: Document Service (File management)
-- [ ] Phase 4: Integration (API Gateway, Frontend)
+- [x] Phase 2: Task Service (Projects, Tasks, Comments) 
+- [ ] Phase 3: Document Service (File management) - Future improvement
+- [x] Phase 4: Integration (API Gateway, Frontend) - *In Progress*
 
 ## Development
 
