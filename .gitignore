@@ -1,0 +1,9 @@
+node_modules/
+.env
+dist/
+build/
+.venv/
+.idea/
+.DS_Store
+task-service/src/main/resources/application.yml
+user-service/src/main/resources/application.yml

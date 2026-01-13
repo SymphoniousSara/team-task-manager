@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  # PostgreSQL for User Service
+  user-db:
+    image: postgres:15
+    container_name: user-service-db
+    environment:
+      POSTGRES_DB: user_service_db
+      POSTGRES_USER: user_service_user
+      POSTGRES_PASSWORD: user_service_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - user-db-data:/var/lib/postgresql/data
+    networks:
+      - task-manager-network
+
+  # PostgreSQL for Task Service
+  task-db:
+    image: postgres:15
+    container_name: task-service-db
+    environment:
+      POSTGRES_DB: task_service_db
+      POSTGRES_USER: task_service_user
+      POSTGRES_PASSWORD: task_service_pass
+    ports:
+      - "5433:5432"  # Different host port
+    volumes:
+      - task-db-data:/var/lib/postgresql/data
+    networks:
+      - task-manager-network
+
+  # User Service
+  user-service:
+    build: ./user-service
+    container_name: user-service
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://user-db:5432/user_service_db
+      - SPRING_DATASOURCE_USERNAME=user_service_user
+      - SPRING_DATASOURCE_PASSWORD=user_service_pass
+    depends_on:
+      - user-db
+    networks:
+      - task-manager-network
+
+  # Task Service
+  task-service:
+    build: ./task-service
+    container_name: task-service
+    ports:
+      - "8082:8082"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://task-db:5432/task_service_db
+      - SPRING_DATASOURCE_USERNAME=task_service_user
+      - SPRING_DATASOURCE_PASSWORD=task_service_pass
+      - USER_SERVICE_URL=http://user-service:8081
+    depends_on:
+      - task-db
+      - user-service
+    networks:
+      - task-manager-network
+
+volumes:
+  user-db-data:
+  task-db-data:
+
+networks:
+  task-manager-network:
+    driver: bridge
